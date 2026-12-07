@@ -1,0 +1,65 @@
+@use 'function' as *;
+@use '../common/var' as *;
+@use 'config' as *;
+@forward 'config';
+@forward 'function';
+@forward '_var';
+
+$B: null;
+$E: null;
+
+// BEM Block
+@mixin b($block) {
+  $B: $namespace + $common-separator + $block !global;
+  .#{$B} {
+    @content;
+  }
+}
+
+// BEM Element
+@mixin e($element) {
+  $E: $element !global;
+  $selector: &;
+  $currentSelector: '';
+  @each $unit in $element {
+    $currentSelector: #{$currentSelector + '.' + $B + $element-separator + $unit + ','};
+  }
+  @at-root {
+    #{$currentSelector} {
+      @content;
+    }
+  }
+}
+
+// BEM Modifier
+@mixin m($modifier) {
+  $selector: &;
+  $currentSelector: '';
+  @each $unit in $modifier {
+    $currentSelector: #{$currentSelector + $selector + $modifier-separator + $unit + ','};
+  }
+  @at-root {
+    #{$currentSelector} {
+      @content;
+    }
+  }
+}
+
+// Scrollbar
+@mixin scroll-bar {
+  &::-webkit-scrollbar {
+    z-index: 11;
+    width: 6px;
+    &:horizontal {
+      height: 6px;
+    }
+    &-thumb {
+      border-radius: 5px;
+      width: 6px;
+      background: #c1c1c1;
+    }
+    &-track {
+      background: #f1f1f1;
+    }
+  }
+}

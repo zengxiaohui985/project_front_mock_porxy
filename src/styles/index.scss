@@ -1,0 +1,45 @@
+@use './mixins/mixins.scss' as *;
+
+// Tailwind utilities
+@tailwind utilities;
+
+// 全局样式
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', Helvetica, Arial, sans-serif;
+  background-color: #f5f7fa;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+// 自定义滚动条
+@include scroll-bar;
+
+// 区块标题样式（左边框强调）
+.section-title {
+  border: 0;
+  border-style: solid;
+  border-left-width: 8px;
+  border-left-color: #1890ff;
+  padding-left: 12px;
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+// 卡片容器样式
+.card-container {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #fff;
+}

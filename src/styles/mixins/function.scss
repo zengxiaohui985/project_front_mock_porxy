@@ -1,0 +1,23 @@
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:string';
+
+// 获取 CSS 变量
+@function getCssVar($args...) {
+  $separator: '-';
+  $namespace: '';
+  $name: '';
+  
+  @if length($args) == 1 {
+    $name: nth($args, 1);
+  } @else if length($args) == 2 {
+    $namespace: nth($args, 1);
+    $name: nth($args, 2);
+  }
+  
+  @if $namespace != '' {
+    @return string.unquote('--#{$namespace}#{$separator}#{$name}');
+  } @else {
+    @return string.unquote('--#{$name}');
+  }
+}
